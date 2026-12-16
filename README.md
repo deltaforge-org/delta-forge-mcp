@@ -1,16 +1,18 @@
 # DeltaForge MCP Server
 
-A Model Context Protocol (MCP) server that gives AI assistants (Claude, Cursor,
-Codex, and any MCP client) first-class tools for DeltaForge: SQL analysis and
-validation, command and documentation lookup, catalog and lineage browsing, and
-pipeline inspection. The assistant can validate and explain SQL, trace
-column-level lineage, search the docs, and read your catalog without you leaving
-the chat.
+**Give your AI assistant the context to write SQL for your actual data.**
 
-Learn more at **[deltaforge.org](https://deltaforge.org)**.
+DeltaForge brings your files, Delta Lake and Iceberg tables, and scheduled pipelines into one workspace. Connect Claude, Copilot, Cursor or Codex and your assistant can use that workspace to help you find the right data, write queries and explain where results came from.
 
-DeltaForge is commercial software with a free Community license. See
-[deltaforge.org/pricing](https://deltaforge.org/pricing).
+## What changes when your assistant knows your data?
+
+- **Spend less time explaining your schema.** Your assistant can look up table definitions and relationships before it suggests SQL.
+- **Trace a result back to its source.** Follow a column through the tables and pipelines that produced it.
+- **Get help building the next workflow.** Look up supported file formats, check SQL syntax and find the commands to [automate an import](https://deltaforge.org/pipeline-workflow) or [build a graph on Delta tables](https://deltaforge.org/graph).
+
+The MCP server uses your DeltaForge permissions. Catalog and pipeline questions require a running installation. Documentation and SQL syntax checks also work offline.
+
+[Start with DeltaForge Community for free](https://deltaforge.org/install) · [See the MCP tools](https://deltaforge.org/mcp-server) · [Get the VS Code extension with MCP included](https://marketplace.visualstudio.com/items?itemName=delta-forge.delta-forge)
 
 ## Run
 
@@ -82,7 +84,7 @@ Auth uses a device-authorization flow with automatic token refresh.
 
 ## Tools
 
-About 60 tools, grouped by area:
+Use these tools to check a proposed query against your catalog before running it.
 
 - **SQL analysis**: validate syntax, explain a query, classify statements,
   extract tables, column-level lineage, format SQL, generate external-table DDL.
