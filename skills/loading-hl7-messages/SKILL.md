@@ -50,7 +50,7 @@ Ask bronze, with `prepare_query` and `run_query`. Ask for counts and codes, neve
 | Which messages repeat a segment such as `OBX`? | the messages where `df_message_json LIKE '%"segment":"OBX"%'` |
 | Does the source have segments of its own? | the same with `'%"segment":"Z%'`. Ask the user what they mean |
 | Are there test messages? | `msh_11` and `count(*)`. `P` is production, `T` is training |
-| Is a message there twice? | `check_key` with `msh_3` and `msh_10` |
+| Is a message there twice? | `check_key` with `columns: ["msh_3", "msh_10"]` |
 | When it is: sent twice, or two messages with one number? | per `msh_3` and `msh_10`, `count(DISTINCT df_message_json)`. Above 1: do not use this key before the user has explained it |
 
 ## Step 6. Silver
@@ -61,7 +61,7 @@ Each table is a flow of its own over the **same files**. Name the fields it need
 - **A repeated field** is joined with `~`, such as `P100~N200` in `pid_3_1`. Add `"repeating_field_mode": "first"` when the user says the first one counts.
 - **Where each visit stands** is a view: the newest message of the visit by `msh_7`, the time in the message. Files arrive in the wrong order.
 - **Results** come from repeated segments. `"repeating_segment_mode": "explode"` makes a row per segment, with `df_segment_tag` and `df_segment_position`. The order (`OBR`) is a row in front of its results (`OBX`), and a view hands its number down.
-- **A corrected result** is sent again, with `C` in `obx_11`. With the order and the test code as the key it replaces the first value. A test that stands twice in **one** message is no correction. Look for it on the view before that flow runs: the order, the test code and `msh_10` with `count(*)` above 1. If there is any, ask the user what tells the two apart.
+- **A corrected result** is sent again, with `C` in `obx_11`. With the order and the test code as the key it replaces the first value. A test that stands twice in **one** message is no correction. Look for it on the view before that flow runs: `count(*)` above 1 for one order, test code and `msh_10`. If there is any, ask the user what tells the two apart.
 - `obx_5`, the result, is a number, a text or a code. Leave it STRING, and convert it where the test is known.
 - A field that is added later changes `HL7_CONFIG`, and the flow must then read every file again. Agree on the fields first.
 

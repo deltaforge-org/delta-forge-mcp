@@ -77,10 +77,10 @@ Beside the questions of `building-pipelines`:
 
 ## Step 6. Silver
 
-- The key, with bronze read one run at a time so the newest version of a record wins: `DATASET_COLUMN` in `PATTERN_BRONZE_SILVER_GOLD`.
+- The key, and in `DATASET_COLUMN` the field that says when a record changed: its newest version wins, also when an older one comes in a later run. A record without such a field: `df_dataset`, as in `PATTERN_BRONZE_SILVER_GOLD`.
 - A list is a table of its own: a second flow over the same endpoint. Never unfold two lists in one flow. See `loading-json-files`.
 - Late records: a window that reaches back further than the longest delay.
-- Deleted records are simply missing from an answer with only changes. They are found by fetching everything now and then: `PATTERN_DELETES`.
+- Deleted records: when the API sends them with a flag, `DELETE_WHEN` reads it: `PATTERN_CHANGE_FEED`. Otherwise they are simply missing from an answer with only changes, and are found by fetching everything now and then: `PATTERN_DELETES`.
 
 ## Step 7. Prove it
 
@@ -88,4 +88,4 @@ Beside the questions of `building-pipelines`:
 - The second run asks the API again, and silver still reports no changed rows.
 - After an error, run it again. Never move the starting point by hand: the records in between are then never fetched.
 
-Pages: `PATTERN_API_TO_TABLE`, `PATTERN_API_AUTHENTICATION`, `PATTERN_API_PAGINATION`, `PATTERN_API_INCREMENTAL`, `PATTERN_API_FAN_OUT`, `PATTERN_API_PROTECT_LANDING`, `PATTERN_API_RESILIENCE`, `PATTERN_JSON_NESTED`, `PATTERN_DELETES`.
+Pages: `PATTERN_API_TO_TABLE`, `PATTERN_API_AUTHENTICATION`, `PATTERN_API_PAGINATION`, `PATTERN_API_INCREMENTAL`, `PATTERN_API_FAN_OUT`, `PATTERN_API_PROTECT_LANDING`, `PATTERN_API_RESILIENCE`, `PATTERN_JSON_NESTED`, `PATTERN_CHANGE_FEED`, `PATTERN_DELETES`.

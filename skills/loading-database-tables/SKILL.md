@@ -55,6 +55,7 @@ Then propose how to read it:
 | small, without a key | all of it, in place of the old copy |
 | large, with a column that shows changes | only what changed, by key: `PATTERN_DATABASE_INCREMENTAL` |
 | large, first load | the same flow, in parts: `PATTERN_LARGE_FIRST_LOAD` |
+| a table of changes, with a row for each insert, update and delete | every change in bronze, and silver by key from them: `PATTERN_CHANGE_FEED` |
 
 Start simple. A few hundred thousand rows read whole each night are cheaper than a watermark that somebody has to understand.
 
@@ -82,6 +83,7 @@ Ask bronze, never the external table: each query of that one reads the database.
 - The source's tables are made for its program, not for people. Join and rename in views: a customer is often three tables there and one here.
 - The meaning of a code, such as status `3`, comes from the source's own code table. Never write it from memory.
 - Read bronze through a view without the rows marked as deleted, and give silver `DELETES` too: `PATTERN_DELETES`.
+- Where the application keeps its deleted rows and only sets a flag, `DELETE_WHEN` in silver reads the flag.
 - Gold that joins several tables is a pipeline of its own on the same schedule.
 
 ## Step 7. Prove it
@@ -89,4 +91,4 @@ Ask bronze, never the external table: each query of that one reads the database.
 - `count(*)` on bronze and on the external table, and one sum for one month on both. This reads the database: agree on when.
 - One changed row and one deleted row, followed all the way to silver. Ask the user for one of each.
 
-Pages: `PATTERN_DATABASE_TO_TABLE`, `PATTERN_DATABASE_INCREMENTAL`, `PATTERN_LARGE_FIRST_LOAD`, `PATTERN_DELETES`.
+Pages: `PATTERN_DATABASE_TO_TABLE`, `PATTERN_DATABASE_INCREMENTAL`, `PATTERN_LARGE_FIRST_LOAD`, `PATTERN_CHANGE_FEED`, `PATTERN_DELETES`.

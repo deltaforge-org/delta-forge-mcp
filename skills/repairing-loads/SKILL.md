@@ -20,7 +20,8 @@ No tool here drops a table or deletes rows. When something must go, write the st
 | Rows are missing | `flow_status` on bronze, then `what_moved` with `table` for bronze, silver and gold | the first table where the day has no rows is the place |
 | Rows are double | `check_key` on silver, then on bronze | step 3 |
 | A value is wrong | `lineage` with `direction: "upstream"`, then the row in silver and in bronze through `prepare_query` and `run_query` | wrong in bronze: the file or the reader's options. Right in bronze: the rule in silver or in a view |
-| Rows gone at the source are still there | `pipeline_source`, then `get_run` for the log of the last run | no `DELETES` in the flow: the user decides, keep or mark. Deletes passed over: more keys were gone than `DELETE_LIMIT` allows, so ask whether the delivery was complete |
+| A value stays old after a new delivery | `get_run` for the log of the last run | "older than the target's row": the table has a newer change of that key, so the delivery came late and nothing is wrong. If it counts all the same, the source sends it as a new change |
+| Rows gone at the source are still there | `pipeline_source`, then `get_run` for the log of the last run | no `DELETES` in the flow: the user decides, keep or mark. The source says itself which rows are deleted: `DELETE_WHEN`, `PATTERN_CHANGE_FEED`. Deletes passed over: more keys were gone than `DELETE_LIMIT` allows, so ask whether the delivery was complete |
 | The numbers are old | `detect_stream_anomalies` with `pipeline`, then `browse_files` for `total.newest` | nothing new at the source: ask the sender. New files there: the pipeline did not run |
 
 - A file run with `run_pipeline_file` leaves no run. Its own answer says which statement failed, and why.
@@ -54,10 +55,10 @@ No tool here drops a table or deletes rows. When something must go, write the st
 | bronze repeats with `copies: true` | the same delivery came under two names | ask the user which file counts. Silver with `KEYS` keeps one row of each |
 | silver repeats, and its flow has no `KEYS` | rows are added as they come | find the key as in step 5 of `building-pipelines`, then `KEYS` in the flow |
 | silver repeats, and `describe` with `parts: ["refresh"]` names two `producers` | two pipelines write the table | ask which one should. For two sources in one table: `PATTERN_SHARED_TARGET` |
-| the run stops: "nothing to tell which is the newest" | bronze has several versions of a key | nothing is double yet. Ask which column says which version is newer: `DATASET_COLUMN` |
+| the run stops: "the source has 2 rows of the key" | bronze has several versions of a key | nothing is double yet. No `DATASET_COLUMN` in the flow: ask which column says which version is newer. There is one: the message says whether two rows have the same value in it or one has none, so ask for a column that tells them apart |
 | silver holds, and the report is double | a view joins on columns that repeat | `check_key` on the joined table with the columns of the join. A table with history is joined on the time as well |
 
-`KEYS` do not take out rows that are double already. Silver can be built again from bronze: give the user the `DROP TABLE <silver> WITH FILES`, and the next run fills it. Two tables cannot be made again, so never propose it for them: one with `HISTORY`, whose versions are dated by the loads, and the lookup table of a `SURROGATE KEY`.
+`KEYS` do not take out rows that are double already. Silver can be built again from bronze: give the user the `DROP TABLE <silver> WITH FILES`, and the next run fills it. Two tables cannot be made again, so never propose it for them: one with `HISTORY`, whose versions may be dated by the loads, and the lookup table of a `SURROGATE KEY`.
 
 ## 4. Load again, the smallest part that helps
 
@@ -76,6 +77,7 @@ No tool here drops a table or deletes rows. When something must go, write the st
 
 - **For one run only.** Put the setting in the text you give to the tool, never in the saved file: there, every run would load everything again.
 - **No double rows** come from files, nor from a table whose flow has `KEYS`. A table flow without them refuses a part. For them, `full_load` puts the whole source in the table's place.
+- **Older rows do not come back.** With `KEYS`, a row older than the table's row of its key is passed over, in a full load too. To go back to older rows on purpose, the user deletes the newer ones first.
 - **A window** is in UTC, with the first day and without the last. The flow's `FILE_DATE` says which file belongs to which day.
 - `full_load` and a window go to every flow of the pipeline. A table flow with `KEYS` and no `DATE_COLUMN` stops at a window and asks for one. Bronze is loaded by then, and the next normal run takes it on to silver.
 - `trigger_run` has no `ACCEPT`. Where `run_pipeline_file` is refused, as in production, give the user the flow with it.
@@ -94,4 +96,4 @@ Only when mending is not enough. `table_history` gives the last good version. Gi
 - Run once more: `get_run_trace` shows no changed rows for any flow.
 - Report the cause, what was loaded again, what the user decided, and what you could not check.
 
-Pages: `PATTERN_INSPECT_A_LOAD`, `PATTERN_BACKFILL_AND_REPLAY`, `PATTERN_LOAD_CHECKS`, `PATTERN_DELETES`, `PATTERN_UPSERT_BY_KEY`.
+Pages: `PATTERN_INSPECT_A_LOAD`, `PATTERN_BACKFILL_AND_REPLAY`, `PATTERN_LOAD_CHECKS`, `PATTERN_DELETES`, `PATTERN_CHANGE_FEED`, `PATTERN_UPSERT_BY_KEY`.
