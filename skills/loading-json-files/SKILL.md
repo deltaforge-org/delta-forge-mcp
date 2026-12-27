@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading JSON files
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are JSON.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are JSON.
 
 **One document is often several tables.** An order with lines is two, and unfolding it into one repeats the order's amount on every line. For each table, write one sentence that says what a row is.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`scaffold_flow`** with `zone`, `path` and `into`. The files do not say what a row is, so the draft guesses it: a document that has an id of its own, or else the longest list of objects. The lines of `evidence` that begin with "rows:" say what a row is now, which values no row has, and what else a row could be, each with its count and the configuration that reads it. **Tell the user in their own words, and ask.** Hold the rest against this list:
 
@@ -72,5 +74,7 @@ Then make **one more flow over the same files for each list** that becomes a tab
 
 - The rows of the list's silver table against the sum of `json_array_length(lines)` over the records.
 - The sum of an amount in the table of records against the source. Never from a join with the lines.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_JSON_NESTED`, `PATTERN_EVENT_LOGS_NDJSON`, `PATTERN_FILES_TO_TABLE`, `json`.

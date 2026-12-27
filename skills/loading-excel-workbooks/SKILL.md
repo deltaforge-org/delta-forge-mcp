@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading Excel workbooks
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are Excel workbooks.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are Excel workbooks.
 
 **A person edits it.** The layout moves, and text turns up in number cells. Without an option the **first sheet** is read, **from its first used row**, and that row is the header. The answer names the sheet and the cells that were read.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. Take from the answer:
 
@@ -77,5 +79,7 @@ Ask bronze, with `prepare_query` and `run_query`:
 - The number of rows and one total, against what the user sees in Excel.
 - A column that is empty everywhere: compare its name with the header. `Cost center` is `cost_center`.
 - `flow_status`: a renamed sheet fails the file, and the rows of the last good version stay. The numbers look right and are old, so tell the user.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_EXCEL_WORKBOOKS`, `PATTERN_FILES_TO_TABLE`, `PATTERN_SNAPSHOT_REPLACE`.

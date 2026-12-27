@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading CSV files
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are CSV.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are CSV.
 
 **A CSV file says nothing about itself.** Separator, types, dates and character set are readings of the text, and a wrong one gives wrong numbers without an error. You cannot open the file, so check each reading in the tools' answers, and what they cannot settle on the bronze table.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. Take from the answer:
 
@@ -26,13 +28,16 @@ Follow the steps of `building-pipelines`. This skill says what to look for in th
 
 | In the answer | It means | Call again with |
 |---|---|---|
-| one column, or a name with `;` or a tab in it | another separator | `{"delimiter": ";"}` |
+| no columns, and "incorrect number of fields for line 8, expected 11 got 12" | a separator inside a value without quotes | nothing: give the user the file, the line and the two numbers, and ask for an export with quotes around text |
+| one column, a name with `;` or a tab in it, or "expected 1" in such an error | another separator | `{"delimiter": ";"}` |
 | `column_1`, `column_2`, though the files have a header | title lines above it | `{"skip_starting_rows": "2"}` |
 | names that look like values, such as `1001` or `oslo` | there is no header | `{"has_header": "false"}`, and ask the user for the names |
 | strange letters in the names | another character set | `{"encoding": "windows-1252"}` |
 | an amount or a date with the type STRING | written in a way that can be read in two ways | nothing: settle it in step 5 |
 | a code, such as a postal code, with a number type | its leading zeros are gone | nothing: declare it STRING in silver and in bronze |
 | a column where most values are `missing` | a word such as `N/A` or an empty column | nothing: settle it in step 5 |
+
+**Do not read the lines as one column to get past a wrong number of fields.** That also switches off the engine's check of every other row. Do it only when the user has decided so.
 
 ## Step 3. Confirm with the user
 
@@ -62,7 +67,7 @@ Ask bronze, with `prepare_query` and `run_query`, one question at a time:
 
 ## Step 6. Silver
 
-- Declare every date, amount and code: `invoice_date DATE FORMAT 'dd.MM.yyyy'`, `amount DECIMAL(18,2) FORMAT '#.##0,00'`. `get_doc` with `PATTERN_CSV_SHAPES` has the forms.
+- Declare every date, amount and code: `invoice_date DATE FORMAT 'dd.MM.yyyy'`, `amount DECIMAL(18,2) FORMAT '#.##0,00'`. A form that is not here: `get_doc` with `PATTERN_CSV_SHAPES`.
 - Leave `ON_CONVERT_ERROR` alone. A file held with a reason is better than an empty amount.
 - Keep the total line out, by the condition found in step 5. It doubles every sum.
 
@@ -70,5 +75,7 @@ Ask bronze, with `prepare_query` and `run_query`, one question at a time:
 
 - The rows of silver against the rows of bronze, less what silver leaves out by a rule you can name.
 - The sum of the amount against the total line of one file, or a number from the user.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_CSV_SHAPES`, `PATTERN_FILES_TO_TABLE`, `PATTERN_FILE_SELECTION`, `PATTERN_SNAPSHOT_REPLACE`.

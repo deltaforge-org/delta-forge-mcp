@@ -40,6 +40,7 @@ Cursor and others. Take `building-pipelines` along with any of them: the others 
 | [loading-subsurface-files](loading-subsurface-files/SKILL.md) | Checks subsurface files (LAS, DLIS, SEG-Y, WITSML and other well log, seismic, drilling and reservoir formats) by quality rules and loads those that pass into Delta tables |
 | [loading-xml-files](loading-xml-files/SKILL.md) | Loads XML documents from a storage folder into bronze and silver Delta tables |
 | [repairing-loads](repairing-loads/SKILL.md) | Finds out why a load failed, held a file or gave wrong numbers, then mends the cause and loads the smallest part again without double rows |
+| [setting-up-zones](setting-up-zones/SKILL.md) | Finds the zone that covers a folder of files, or proposes a new one and makes it once the user agrees |
 
 Written for DeltaForge 1.8.0. `skills.json` holds the same texts in one file, for the programs that install them.
 

@@ -21,7 +21,7 @@ No tool here drops a table or deletes rows. When something must go, write the st
 | Rows are double | `check_key` on silver, then on bronze | step 3 |
 | A value is wrong | `lineage` with `direction: "upstream"`, then the row in silver and in bronze through `prepare_query` and `run_query` | wrong in bronze: the file or the reader's options. Right in bronze: the rule in silver or in a view |
 | A value stays old after a new delivery | `get_run` for the log of the last run | "older than the target's row": the table has a newer change of that key, so the delivery came late and nothing is wrong. If it counts all the same, the source sends it as a new change |
-| Rows gone at the source are still there | `pipeline_source`, then `get_run` for the log of the last run | no `DELETES` in the flow: the user decides, keep or mark. The source says itself which rows are deleted: `DELETE_WHEN`, `PATTERN_CHANGE_FEED`. Deletes passed over: more keys were gone than `DELETE_LIMIT` allows, so ask whether the delivery was complete |
+| Rows gone at the source are still there | `pipeline_source`, then `get_run` for the log of the last run | no `DELETES` in the flow: the user decides, keep or mark. The source says itself which rows are deleted: `DELETE_WHEN`, `PATTERN_CHANGE_FEED`. "keys came in more than one dataset": ask whether each day in the source is a full copy, and only then set `DATASETS = 'full'`, `PATTERN_DELETES`. Deletes passed over: more keys were gone than `DELETE_LIMIT` allows, so ask whether the delivery was complete |
 | The numbers are old | `detect_stream_anomalies` with `pipeline`, then `browse_files` for `total.newest` | nothing new at the source: ask the sender. New files there: the pipeline did not run |
 
 - A file run with `run_pipeline_file` leaves no run. Its own answer says which statement failed, and why.
@@ -53,7 +53,7 @@ No tool here drops a table or deletes rows. When something must go, write the st
 |---|---|---|
 | bronze repeats, silver holds | the source sends things again. That is normal in bronze | none. Look at the view: the last line of this table |
 | bronze repeats with `copies: true` | the same delivery came under two names | ask the user which file counts. Silver with `KEYS` keeps one row of each |
-| silver repeats, and its flow has no `KEYS` | rows are added as they come | find the key as in step 5 of `building-pipelines`, then `KEYS` in the flow |
+| silver repeats, and its flow has no `KEYS` | with `MODE = 'append'` rows are added as they come. Without it the whole source is loaded each run, so the source itself has them twice | find the key as in step 5 of `building-pipelines`, then `KEYS` in the flow |
 | silver repeats, and `describe` with `parts: ["refresh"]` names two `producers` | two pipelines write the table | ask which one should. For two sources in one table: `PATTERN_SHARED_TARGET` |
 | the run stops: "the source has 2 rows of the key" | bronze has several versions of a key | nothing is double yet. No `DATASET_COLUMN` in the flow: ask which column says which version is newer. There is one: the message says whether two rows have the same value in it or one has none, so ask for a column that tells them apart |
 | silver holds, and the report is double | a view joins on columns that repeat | `check_key` on the joined table with the columns of the join. A table with history is joined on the time as well |

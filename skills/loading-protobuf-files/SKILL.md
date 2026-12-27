@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading Protobuf files
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are Protobuf.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are Protobuf.
 
 **The files say nothing about their fields.** Without the right `.proto` file they cannot be read, and with a wrong one they read as nonsense. So this source has a question to the user before the first `scaffold_flow`.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one. The zone must hold the `.proto` file too.
 
 **`browse_files`** twice in the zone of the files: the folder of the messages, and the whole zone with `like` `%.proto`.
 
@@ -75,5 +77,7 @@ Ask bronze, with `prepare_query` and `run_query`, one question at a time:
 
 - One message beside what the service's own team says it holds. A field number that was used again for something else reads old files as nonsense, and no tool can see that.
 - The rows of the entries' silver table against the sum of `cardinality(lines)` over the messages.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_PROTOBUF_MESSAGES`, `PATTERN_SCHEMA_CHANGES`, `protobuf`.

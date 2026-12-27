@@ -55,6 +55,8 @@ If it is copied, ask the user to settle these with the other team:
 | It needs | the key | the key, and a column that shows when a row changed: `DATE_COLUMN = 'updated_at', OVERLAP = 1` |
 | Deleted rows | it sees them. `DELETES = 'mark'` or `'delete'`, as the user decided | found by comparing the keys, with the same setting |
 
+Does their table get a full copy of everything each time, with the day in a column? Ask, since rows that changed on that day look the same. If it does, name the column in `DATASET_COLUMN` and say `DATASETS = 'full'`: a key the newest copy lacks is then gone. `PATTERN_DELETES` has it.
+
 Without a key the draft replaces the whole copy in each run. `notes` lists the date columns of an Iceberg table. If none of them shows a change, say so: every run then reads all of it.
 
 ## Step 5. Know the rows

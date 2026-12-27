@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading EDI documents
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are EDI.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are EDI.
 
 **A document can be sent again as a whole, with fewer lines than before.** One row is one document. Lines that are updated by key would keep the ones that were taken out, so keep every version and show the newest.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. Look in `folders` for a folder per partner or per kind of document, and in `kinds` for the endings.
 
@@ -73,5 +75,7 @@ Two flows over the **same files**. Name the fields in `EDI_CONFIG`: write it in 
 - `loaded_rows` of one file in `flow_status`, against the number of documents the user knows is in it.
 - One document from the view, with its lines and its total, next to the original the user has.
 - One document that was sent again with fewer lines: the view has only the lines of the last one.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_EDI_DOCUMENTS`, `PATTERN_VENDOR_FILE_DROP`, `PATTERN_LOAD_CHECKS`. The dialects: `x12`, `edifact`, `tradacoms`.

@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading Parquet, Avro and ORC files
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are Parquet, Avro or ORC.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are Parquet, Avro or ORC.
 
 **The files declare their own names and types.** `scaffold_flow` reads them, it does not guess them, so there is no option to try. The open questions are whether to load the files at all, whether all of them say the same, and what a file means.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. Take from the answer:
 
@@ -75,5 +77,7 @@ Ask bronze, with `prepare_query` and `run_query`:
 
 - The number of rows and one sum, against the files read as they are: an external table over the same folder, from `run_discover`, once the user agrees. It is a second reading that does not go through the pipeline.
 - One time, next to the same record in the source system. Ask the user for it.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_TYPED_FILES`, `PATTERN_FILE_SELECTION`, `PATTERN_SCHEMA_CHANGES`, `PATTERN_LAKE_TABLES`, `PATTERN_API_FAN_OUT`.

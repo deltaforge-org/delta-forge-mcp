@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading HL7 v2 messages
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are HL7 v2.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are HL7 v2.
 
 **A message says what happened at a moment. It is not a row about a patient.** One row is one message. Keep them all, and work out the present state from them.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. A folder per message type or per hospital shows in `folders`. The time in a file's name or in `modified` is when it was written, not when something happened.
 
@@ -72,5 +74,7 @@ Each table is a flow of its own over the **same files**. Name the fields it need
 - `loaded_rows` of one file in `flow_status`, against the number of messages the sender counts in it: its `MSH` lines. Ask the user for that number. A message that was cut between two segments reads as a shorter one, and no tool finds it.
 - One result with `C` in `obx_11`: the results table has the corrected value.
 - One visit whose messages came in the wrong order: the view shows the one with the newest `msh_7`.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_HL7_MESSAGES`, `PATTERN_LOAD_CHECKS`. The names of the fields: `hl7v2`.

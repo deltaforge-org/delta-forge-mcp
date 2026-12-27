@@ -55,6 +55,7 @@ Then propose how to read it:
 | small, without a key | all of it, in place of the old copy |
 | large, with a column that shows changes | only what changed, by key: `PATTERN_DATABASE_INCREMENTAL` |
 | large, first load | the same flow, in parts: `PATTERN_LARGE_FIRST_LOAD` |
+| each day a full copy of everything, with the day in a column | by key, with the day in `DATASET_COLUMN`, `DATASETS = 'full'` and `DELETES`: `PATTERN_DELETES`. Ask first: rows that changed on that day look the same |
 | a table of changes, with a row for each insert, update and delete | every change in bronze, and silver by key from them: `PATTERN_CHANGE_FEED` |
 
 Start simple. A few hundred thousand rows read whole each night are cheaper than a watermark that somebody has to understand.

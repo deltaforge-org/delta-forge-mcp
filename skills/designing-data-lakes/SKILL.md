@@ -20,7 +20,7 @@ The steps to build a table are in `building-pipelines`. The zones and the names 
 | **Silver** | one checked row for each thing: an order, a customer, a reading | analysts and gold | one key, declared types, clear names; not summed up |
 | **Gold** | the answer to a question the business asks | reports, applications and the people who decide | named as the business talks |
 
-1. **Silver is filled from bronze, not from the source.** A changed column or a broken file then stops in bronze, and silver can be built again. The exception is a small list one person keeps, such as a mapping table.
+1. **Silver is filled from bronze, not from the source.** A changed column or a broken file then stops in bronze, and silver can be built again. Two exceptions: a small list one person keeps, such as a mapping table, and a single table whose raw rows nothing else will read, when the user knows that bronze is left out.
 2. **Gold can always be built again from silver.** A view over silver that is fast enough is gold already.
 3. **A layer nobody needs is left out.** Say so to the user instead of building it for the sake of the picture.
 

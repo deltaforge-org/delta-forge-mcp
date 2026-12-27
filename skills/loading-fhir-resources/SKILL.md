@@ -6,11 +6,13 @@ compatibility: Requires the DeltaForge MCP server (deltaforge), signed in.
 
 # Loading FHIR resources
 
-Follow the steps of `building-pipelines`. This skill says what to look for in the answers when the files are FHIR.
+Follow the steps of `building-pipelines`: open that skill too, before you call a tool. This skill says what to look for in the answers when the files are FHIR.
 
 **Each resource type is a table of its own,** tied to the others by references. The source has many types and hundreds of values: load what the question needs, and begin with those types.
 
 ## Step 2. Know the source
+
+**Find the zone first: `browse_catalog` with nothing given,** then `browse_files` in the zone whose folder, name or description fits. Do not ask the user where the files are before you have looked. The folder they named is in no zone, though another zone is on the same storage: no zone covers it. Stop, open the skill `setting-up-zones` and propose one.
 
 **`browse_files`** with `zone` and `path`. Names such as `Patient_001.ndjson` are a bulk export, with a file per type: the names tell you the types. Names without a type: the files may be Bundles, with many types in one file.
 
@@ -75,5 +77,7 @@ A value that turns out to be needed goes into `MATERIALIZED_PATHS`. Files that a
 
 - The rows of each table against the number of resources of that type in the export. The user has that number, or the system that made the export.
 - The references that lead to no row: count them, and tell the user. The type they point to may not be loaded, or the export is not whole.
+
+The steps above need none of these pages. Read one only for what they leave open.
 
 Pages: `PATTERN_FHIR_RESOURCES`, `PATTERN_FILE_SELECTION`, `fhir_json`, `fhir_xml`.
