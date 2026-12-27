@@ -72,6 +72,7 @@ Two flows over the **same files**. Name the fields in `EDI_CONFIG`: write it in 
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - `loaded_rows` of one file in `flow_status`, against the number of documents the user knows is in it.
 - One document from the view, with its lines and its total, next to the original the user has.
 - One document that was sent again with fewer lines: the view has only the lines of the last one.

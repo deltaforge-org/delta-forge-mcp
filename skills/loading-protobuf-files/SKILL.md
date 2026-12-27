@@ -75,6 +75,7 @@ Ask bronze, with `prepare_query` and `run_query`, one question at a time:
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - One message beside what the service's own team says it holds. A field number that was used again for something else reads old files as nonsense, and no tool can see that.
 - The rows of the entries' silver table against the sum of `cardinality(lines)` over the messages.
 

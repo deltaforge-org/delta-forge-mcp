@@ -72,6 +72,7 @@ Then make **one more flow over the same files for each list** that becomes a tab
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - The rows of the list's silver table against the sum of `json_array_length(lines)` over the records.
 - The sum of an amount in the table of records against the source. Never from a join with the lines.
 

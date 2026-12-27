@@ -93,6 +93,7 @@ Only when mending is not enough. `table_history` gives the last good version. Gi
 
 - The same query that showed the error now agrees with the source.
 - `flow_status`: nothing held or failed that you did not explain. `check_key` on silver.
+- Files were loaded again: `flow_checks` with `table` = bronze and `check_files` = their paths. Show the user its `script`; after the yes, `run_pipeline_file` runs it. No saved pipeline has the flow: give it as `statement`.
 - Run once more: `get_run_trace` shows no changed rows for any flow.
 - Report the cause, what was loaded again, what the user decided, and what you could not check.
 

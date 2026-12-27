@@ -142,7 +142,8 @@ Then ask `<table>_metadata`, which has the header values, and the unit, the extr
 
 ## Step 7. Prove it
 
-- `run_ssqc` with `reconcile` = the loaded table: every file that was loaded must answer `match`. Give the reader settings of the flow in its `options`, `blank_undefined` among them, or the file and the table are read differently.
+- Every file is in, and whole, in every table: `flow_checks` with `statement` = the pipeline file, or with `table` once it is saved. Never write such checks yourself from values you read. Show the user its `script`; after the yes, `run_pipeline_file` runs it. Offer the checks of the whole load for the pipeline, after the flows. Those of single files hold until the file is replaced.
+- `run_ssqc` with `reconcile` = the loaded table compares every column: every file that was loaded must answer `match`. Give the reader settings of the flow in its `options`, `blank_undefined` among them, or the file and the table are read differently.
 - One curve of one well, a few values, against the file. The user opens the file.
 - The list for the supplier, from `<table>_qc_findings` where `outcome` is `fail`: the file, the rule, what was wrong.
 

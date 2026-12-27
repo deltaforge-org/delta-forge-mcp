@@ -71,6 +71,7 @@ Each table is a flow of its own over the **same files**. Name the fields it need
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - `loaded_rows` of one file in `flow_status`, against the number of messages the sender counts in it: its `MSH` lines. Ask the user for that number. A message that was cut between two segments reads as a shorter one, and no tool finds it.
 - One result with `C` in `obx_11`: the results table has the corrected value.
 - One visit whose messages came in the wrong order: the view shows the one with the newest `msh_7`.

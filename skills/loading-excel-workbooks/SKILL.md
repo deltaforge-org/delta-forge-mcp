@@ -76,6 +76,7 @@ Ask bronze, with `prepare_query` and `run_query`:
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - The number of rows and one total, against what the user sees in Excel.
 - A column that is empty everywhere: compare its name with the header. `Cost center` is `cost_center`.
 - `flow_status`: a renamed sheet fails the file, and the rows of the last good version stay. The numbers look right and are old, so tell the user.

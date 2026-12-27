@@ -75,6 +75,7 @@ A value that turns out to be needed goes into `MATERIALIZED_PATHS`. Files that a
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - The rows of each table against the number of resources of that type in the export. The user has that number, or the system that made the export.
 - The references that lead to no row: count them, and tell the user. The type they point to may not be loaded, or the export is not whole.
 

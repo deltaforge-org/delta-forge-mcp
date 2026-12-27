@@ -75,6 +75,7 @@ Ask bronze, with `prepare_query` and `run_query`:
 
 ## Step 7. Prove it
 
+- Every file is in, and whole: `flow_checks` with `statement` = the pipeline file, or with `table` = bronze once the pipeline is saved. Show the user its `script`; after the yes, `run_pipeline_file` runs it. `with_values_left_out` counts the checks that have values in them: the user runs the statement in `sql` to get those.
 - The number of rows and one sum, against the files read as they are: an external table over the same folder, from `run_discover`, once the user agrees. It is a second reading that does not go through the pipeline.
 - One time, next to the same record in the source system. Ask the user for it.
 
