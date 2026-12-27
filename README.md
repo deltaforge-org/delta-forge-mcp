@@ -71,6 +71,12 @@ Cursor (`~/.cursor/mcp.json`) and any other MCP client use the same
 `npx deltaforge-mcp` command. Ready-to-paste snippets for Claude, Codex, and
 Cursor are in [`client-config/`](client-config/).
 
+## Skills for your assistant
+
+Skills tell your assistant how to build a pipeline with these tools: how to take a CSV folder, a JSON export, an API or a
+database to bronze, silver and gold tables, and what to ask you on the way. Ask it: "Install the DeltaForge skills in this
+project." They are in [`skills/`](skills/), with the other ways to install them.
+
 ## Connect to your control plane
 
 The SQL-analysis and documentation tools work offline. The catalog, lineage, and
